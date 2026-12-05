@@ -1,0 +1,6 @@
+{
+  "name": "Mangalam Boutique (मंगलम् बुटीक)",
+  "description": "Royal wedding and festive ethnic wear boutique in Naveen Shahdara, Delhi. Shop ready-to-wear sarees, bridal lehengas, and designer suits with 1-tap WhatsApp ordering and Pan-India delivery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
