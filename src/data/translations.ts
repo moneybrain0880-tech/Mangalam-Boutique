@@ -18,6 +18,7 @@ export interface Translations {
   freeSizeBlouseLabel: string;
   stitchingLabel: string;
   stitchingHelper: string;
+  sizeOrStitchingLabel: string;
   quickView: string;
   addToBag: string;
   addedToBag: string;
@@ -102,6 +103,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     showingCount: (count) => `${count} डिज़ाइन उपलब्ध`,
     categories: {
       all: 'सभी',
+      printed: 'प्रिंटेड सूट',
       sarees: 'साड़ी',
       lehengas: 'लहंगा',
       suits: 'सूट व अनारकली',
@@ -109,6 +111,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       cotton: 'कॉटन सूट',
     },
     categoryTags: {
+      printed: 'प्रिंटेड सूट / कॉटन व फेस्टिव वियर',
       sarees: 'साड़ी',
       lehengas: 'लहंगा',
       suits: 'सूट व अनारकली',
@@ -119,6 +122,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     freeSizeBlouseLabel: 'फ्री साइज • ब्लाउज:',
     stitchingLabel: 'स्टिचिंग विकल्प:',
     stitchingHelper: 'फ्री साइज सूट सेट',
+    sizeOrStitchingLabel: 'स्टिचिंग / साइज चुनें:',
     quickView: 'क्विक व्यू',
     addToBag: '+ बैग में जोड़ें',
     addedToBag: '✓ बैग में जोड़ा गया',
@@ -217,6 +221,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     showingCount: (count) => `${count} ${count === 1 ? 'design' : 'designs'} available`,
     categories: {
       all: 'All',
+      printed: 'Printed Suits',
       sarees: 'Sarees',
       lehengas: 'Lehengas',
       suits: 'Suits & Anarkali',
@@ -224,6 +229,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       cotton: 'Cotton Suits',
     },
     categoryTags: {
+      printed: 'Printed Suits / Cotton & Festive Wear',
       sarees: 'Sarees',
       lehengas: 'Lehengas',
       suits: 'Suits & Anarkali',
@@ -234,6 +240,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     freeSizeBlouseLabel: 'Free Size • Blouse:',
     stitchingLabel: 'Stitching Option:',
     stitchingHelper: 'Free Size Suit Set',
+    sizeOrStitchingLabel: 'Stitching / Size:',
     quickView: 'Quick View',
     addToBag: '+ Add to Bag',
     addedToBag: '✓ Added to Bag',

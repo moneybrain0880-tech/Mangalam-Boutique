@@ -249,7 +249,9 @@ export function CartDrawer({
                             </div>
 
                             <p className="text-xs text-[#7A615B] mt-1">
-                              {product.isUnstitchedSet
+                              {product.isUnstitchedSet ||
+                              item.sizeCode === 'Unstitched' ||
+                              item.sizeCode === 'Semi-Stitched'
                                 ? lang === 'hi'
                                   ? 'स्टिचिंग'
                                   : 'Option'

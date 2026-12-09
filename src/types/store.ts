@@ -1,6 +1,6 @@
 export type Language = 'hi' | 'en';
 
-export type CategoryKey = 'all' | 'sarees' | 'lehengas' | 'suits' | 'pashmina' | 'cotton';
+export type CategoryKey = 'all' | 'printed' | 'sarees' | 'lehengas' | 'suits' | 'pashmina' | 'cotton';
 
 export type ProductCategory = Exclude<CategoryKey, 'all'>;
 

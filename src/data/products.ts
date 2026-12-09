@@ -51,6 +51,11 @@ const SUIT_STITCHING_OPTIONS: ProductSizeOption[] = [
   },
 ];
 
+const SUIT_SIZE_AND_STITCHING_OPTIONS: ProductSizeOption[] = [
+  ...SUIT_STITCHING_OPTIONS,
+  ...STANDARD_SIZES,
+];
+
 export const SIZE_GUIDE_ROWS = [
   { size: 'S', bust: '36"', waist: '30"', hip: '38"' },
   { size: 'M', bust: '38"', waist: '32"', hip: '40"' },
@@ -59,6 +64,126 @@ export const SIZE_GUIDE_ROWS = [
 ] as const;
 
 export const PRODUCTS: Product[] = [
+  {
+    id: 'anisha-floral-rust-3804',
+    sku: '3804',
+    category: 'printed',
+    imageUrl: 'https://i.postimg.cc/NM2SKqq5/1796723245870-2.jpg',
+    imageFit: 'cover',
+    price: 1400,
+    badge: {
+      hi: 'न्यू अराइवल',
+      en: 'New Arrival',
+    },
+    badgeTone: 'gold',
+    title: {
+      hi: 'अनीशा फ्लोरल रस्ट सूट (3804)',
+      en: 'Anisha Floral Rust Suit (3804)',
+    },
+    description: {
+      hi: 'खूबसूरत फ्लोरल प्रिंट के साथ रस्ट ऑरेंज स्ट्रेट-कट सूट, मैचिंग पैंट और प्रिंटेड दुपट्टा।',
+      en: 'Warm rust burnt-orange straight-cut suit with intricate botanical floral prints, matching trousers, and printed dupatta.',
+    },
+    sizes: SUIT_SIZE_AND_STITCHING_OPTIONS,
+    defaultSizeCode: 'Unstitched',
+    details: {
+      fabric: { hi: 'सॉफ्ट प्रीमियम कॉटन फेस्टिव ब्लेंड', en: 'Soft premium cotton festive blend' },
+      work: { hi: 'बारीक बॉटैनिकल फ्लोरल प्रिंट', en: 'Intricate botanical floral prints' },
+      includes: { hi: 'स्ट्रेट-कट कुर्ता + मैचिंग पैंट + प्रिंटेड दुपट्टा', en: 'Straight-cut kurta, matching trousers & printed dupatta' },
+      occasion: { hi: 'त्योहार, डे-फंक्शन, ऑफिस व पारिवारिक अवसर', en: 'Festive wear, daytime functions, office & gatherings' },
+      care: { hi: 'हल्के ठंडे पानी से हैंड वॉश या ड्राई क्लीन', en: 'Gentle cold hand wash or dry clean' },
+    },
+  },
+  {
+    id: 'anisha-floral-ivory-3803',
+    sku: '3803',
+    category: 'printed',
+    imageUrl: 'https://i.postimg.cc/VkW2bQGP/1796723248645-2.jpg',
+    imageFit: 'cover',
+    price: 1400,
+    badge: {
+      hi: 'न्यू अराइवल',
+      en: 'New Arrival',
+    },
+    badgeTone: 'gold',
+    title: {
+      hi: 'अनीशा फ्लोरल आइवरी सूट (3803)',
+      en: 'Anisha Floral Ivory Suit (3803)',
+    },
+    description: {
+      hi: 'गुलाबी और क्रिमसन फ्लोरल प्रिंट के साथ आइवरी-बेज स्ट्रेट-कट सूट, मैचिंग पैंट और दुपट्टा।',
+      en: 'Soft ivory-beige straight-cut suit featuring rose and crimson floral bouquet prints, matching pants, and printed dupatta.',
+    },
+    sizes: SUIT_SIZE_AND_STITCHING_OPTIONS,
+    defaultSizeCode: 'Unstitched',
+    details: {
+      fabric: { hi: 'सॉफ्ट प्रीमियम कॉटन फेस्टिव ब्लेंड', en: 'Soft premium cotton festive blend' },
+      work: { hi: 'रोज़ व क्रिमसन फ्लोरल बुके प्रिंट', en: 'Rose and crimson floral bouquet prints' },
+      includes: { hi: 'स्ट्रेट-कट कुर्ता + मैचिंग पैंट + प्रिंटेड दुपट्टा', en: 'Straight-cut kurta, matching pants & printed dupatta' },
+      occasion: { hi: 'त्योहार, पूजा, डे-फंक्शन व ऑफिस वियर', en: 'Festive wear, puja, daytime events & office wear' },
+      care: { hi: 'हल्के ठंडे पानी से हैंड वॉश या ड्राई क्लीन', en: 'Gentle cold hand wash or dry clean' },
+    },
+  },
+  {
+    id: 'anisha-floral-emerald-3801',
+    sku: '3801',
+    category: 'printed',
+    imageUrl: 'https://i.postimg.cc/tC0cSC8Q/1796723047936-2.jpg',
+    imageFit: 'cover',
+    price: 1400,
+    badge: {
+      hi: 'न्यू अराइवल',
+      en: 'New Arrival',
+    },
+    badgeTone: 'gold',
+    title: {
+      hi: 'अनीशा फ्लोरल एमराल्ड ग्रीन सूट (3801)',
+      en: 'Anisha Floral Emerald Suit (3801)',
+    },
+    description: {
+      hi: 'ओकर और पीच फ्लोरल प्रिंट के साथ एमराल्ड ग्रीन स्ट्रेट-कट सूट, मैचिंग पैंट और दुपट्टा।',
+      en: 'Deep emerald green straight-cut suit with ochre and peach floral prints, matching trousers, and printed dupatta.',
+    },
+    sizes: SUIT_SIZE_AND_STITCHING_OPTIONS,
+    defaultSizeCode: 'Unstitched',
+    details: {
+      fabric: { hi: 'सॉफ्ट प्रीमियम कॉटन फेस्टिव ब्लेंड', en: 'Soft premium cotton festive blend' },
+      work: { hi: 'ओकर और पीच फ्लोरल प्रिंट', en: 'Ochre and peach botanical floral prints' },
+      includes: { hi: 'स्ट्रेट-कट कुर्ता + मैचिंग पैंट + प्रिंटेड दुपट्टा', en: 'Straight-cut kurta, matching trousers & printed dupatta' },
+      occasion: { hi: 'मेहंदी, त्योहार, ऑफिस व पारिवारिक अवसर', en: 'Mehendi, festive wear, office & family functions' },
+      care: { hi: 'हल्के ठंडे पानी से हैंड वॉश या ड्राई क्लीन', en: 'Gentle cold hand wash or dry clean' },
+    },
+  },
+  {
+    id: 'anisha-floral-midnight-3802',
+    sku: '3802',
+    category: 'printed',
+    imageUrl: 'https://i.postimg.cc/zBsxc0tQ/1796723148006-2.jpg',
+    imageFit: 'cover',
+    price: 1400,
+    badge: {
+      hi: 'न्यू अराइवल',
+      en: 'New Arrival',
+    },
+    badgeTone: 'gold',
+    title: {
+      hi: 'अनीशा फ्लोरल मिडनाइट ब्लैक सूट (3802)',
+      en: 'Anisha Floral Midnight Suit (3802)',
+    },
+    description: {
+      hi: 'कोरल और ब्लश फ्लोरल प्रिंट के साथ चारकोल-ब्लैक स्ट्रेट-कट सूट, मैचिंग पैंट और दुपट्टा।',
+      en: 'Charcoal-black straight-cut suit adorned with coral and blush botanical prints, matching trousers, and printed dupatta.',
+    },
+    sizes: SUIT_SIZE_AND_STITCHING_OPTIONS,
+    defaultSizeCode: 'Unstitched',
+    details: {
+      fabric: { hi: 'सॉफ्ट प्रीमियम कॉटन फेस्टिव ब्लेंड', en: 'Soft premium cotton festive blend' },
+      work: { hi: 'कोरल और ब्लश बॉटैनिकल फ्लोरल प्रिंट', en: 'Coral and blush botanical floral prints' },
+      includes: { hi: 'स्ट्रेट-कट कुर्ता + मैचिंग पैंट + प्रिंटेड दुपट्टा', en: 'Straight-cut kurta, matching trousers & printed dupatta' },
+      occasion: { hi: 'ईवनिंग पार्टी, त्योहार, ऑफिस व कैजुअल वियर', en: 'Evening gatherings, festive, office & smart wear' },
+      care: { hi: 'हल्के ठंडे पानी से हैंड वॉश या ड्राई क्लीन', en: 'Gentle cold hand wash or dry clean' },
+    },
+  },
   {
     id: 'royal-purple-anarkali',
     sku: 'MB-101',

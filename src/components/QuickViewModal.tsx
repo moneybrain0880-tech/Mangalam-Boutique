@@ -178,11 +178,13 @@ export function QuickViewModal({
               <div className="mt-5 pt-4 border-t border-[#E6D5B8]">
                 <div className="flex items-center justify-between gap-2 mb-2.5">
                   <span className="text-xs font-semibold text-[#241614]">
-                    {product.isUnstitchedSet
-                      ? t.stitchingLabel
-                      : product.isFreeSizeSaree
-                        ? t.freeSizeBlouseLabel
-                        : t.sizeLabel}
+                    {product.sizes.length === 6
+                      ? t.sizeOrStitchingLabel
+                      : product.isUnstitchedSet
+                        ? t.stitchingLabel
+                        : product.isFreeSizeSaree
+                          ? t.freeSizeBlouseLabel
+                          : t.sizeLabel}
                   </span>
                   <button
                     type="button"
@@ -199,33 +201,84 @@ export function QuickViewModal({
                   </button>
                 </div>
 
-                <div
-                  className={`grid gap-2 ${
-                    product.sizes.length === 2 ? 'grid-cols-2' : 'grid-cols-4'
-                  }`}
-                  role="radiogroup"
-                  aria-label={product.isUnstitchedSet ? t.stitchingLabel : t.sizeLabel}
-                >
-                  {product.sizes.map((size) => {
-                    const active = selectedSize === size.code;
-                    return (
-                      <button
-                        key={size.code}
-                        type="button"
-                        role="radio"
-                        aria-checked={active}
-                        onClick={() => setSelectedSize(size.code)}
-                        className={`h-10 px-3 rounded-lg text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
-                          active
-                            ? 'bg-[#6D1A1A] text-[#FAF7F2] border-[#6D1A1A]'
-                            : 'bg-white text-[#241614] border-[#E6D5B8] hover:border-[#C5A059]'
-                        }`}
-                      >
-                        {getShortSizeDisplay(size, lang)}
-                      </button>
-                    );
-                  })}
-                </div>
+                {product.sizes.length === 6 ? (
+                  <div
+                    className="space-y-2"
+                    role="radiogroup"
+                    aria-label={t.sizeOrStitchingLabel}
+                  >
+                    <div className="grid grid-cols-2 gap-2">
+                      {product.sizes.slice(0, 2).map((size) => {
+                        const active = selectedSize === size.code;
+                        return (
+                          <button
+                            key={size.code}
+                            type="button"
+                            role="radio"
+                            aria-checked={active}
+                            onClick={() => setSelectedSize(size.code)}
+                            className={`h-10 px-3 rounded-lg text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
+                              active
+                                ? 'bg-[#6D1A1A] text-[#FAF7F2] border-[#6D1A1A]'
+                                : 'bg-white text-[#241614] border-[#E6D5B8] hover:border-[#C5A059]'
+                            }`}
+                          >
+                            {getShortSizeDisplay(size, lang)}
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <div className="grid grid-cols-4 gap-2">
+                      {product.sizes.slice(2).map((size) => {
+                        const active = selectedSize === size.code;
+                        return (
+                          <button
+                            key={size.code}
+                            type="button"
+                            role="radio"
+                            aria-checked={active}
+                            onClick={() => setSelectedSize(size.code)}
+                            className={`h-10 px-3 rounded-lg text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
+                              active
+                                ? 'bg-[#6D1A1A] text-[#FAF7F2] border-[#6D1A1A]'
+                                : 'bg-white text-[#241614] border-[#E6D5B8] hover:border-[#C5A059]'
+                            }`}
+                          >
+                            {getShortSizeDisplay(size, lang)}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ) : (
+                  <div
+                    className={`grid gap-2 ${
+                      product.sizes.length === 2 ? 'grid-cols-2' : 'grid-cols-4'
+                    }`}
+                    role="radiogroup"
+                    aria-label={product.isUnstitchedSet ? t.stitchingLabel : t.sizeLabel}
+                  >
+                    {product.sizes.map((size) => {
+                      const active = selectedSize === size.code;
+                      return (
+                        <button
+                          key={size.code}
+                          type="button"
+                          role="radio"
+                          aria-checked={active}
+                          onClick={() => setSelectedSize(size.code)}
+                          className={`h-10 px-3 rounded-lg text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
+                            active
+                              ? 'bg-[#6D1A1A] text-[#FAF7F2] border-[#6D1A1A]'
+                              : 'bg-white text-[#241614] border-[#E6D5B8] hover:border-[#C5A059]'
+                          }`}
+                        >
+                          {getShortSizeDisplay(size, lang)}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
 
                 {showSizeGuide && (
                   <div className="mt-3 p-3 rounded-lg bg-white border border-[#E6D5B8] text-xs">

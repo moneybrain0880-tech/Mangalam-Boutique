@@ -1,5 +1,5 @@
 import { ArrowDown } from 'lucide-react';
-import { PRODUCTS } from '../data/products';
+import { getProductById, PRODUCTS } from '../data/products';
 import type { Translations } from '../data/translations';
 import type { Language, Product } from '../types/store';
 import { buildGeneralInquiryUrl, formatINR } from '../utils/whatsapp';
@@ -13,9 +13,9 @@ interface HeroProps {
 }
 
 export function Hero({ lang, t, onQuickView }: HeroProps) {
-  // Featured desktop lookbook previews (Bridal Lehenga & Wedding Season Offer Lehenga)
-  const spotlightBridal = PRODUCTS[4]; // Ivory & Gold Ombre Bridal Lehenga
-  const spotlightSaree = PRODUCTS[1]; // Hot Pink Ready-to-Wear Silk Saree
+  // Featured desktop lookbook previews looked up by stable product ID
+  const spotlightBridal = getProductById('ivory-gold-bridal-lehenga') ?? PRODUCTS[0];
+  const spotlightSaree = getProductById('hot-pink-silk-saree') ?? PRODUCTS[1];
 
   return (
     <section

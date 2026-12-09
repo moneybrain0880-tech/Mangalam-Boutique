@@ -156,11 +156,13 @@ export function ProductCard({
         <div className="mt-3.5 pt-3 border-t border-[#E6D5B8]/65">
           <div className="flex items-center justify-between gap-2 mb-2">
             <span className="text-[12px] font-medium text-[#5A4540]">
-              {product.isUnstitchedSet
-                ? t.stitchingLabel
-                : product.isFreeSizeSaree
-                  ? t.freeSizeBlouseLabel
-                  : t.sizeLabel}
+              {product.sizes.length === 6
+                ? t.sizeOrStitchingLabel
+                : product.isUnstitchedSet
+                  ? t.stitchingLabel
+                  : product.isFreeSizeSaree
+                    ? t.freeSizeBlouseLabel
+                    : t.sizeLabel}
             </span>
             {product.isFreeSizeSaree && (
               <span className="text-[11px] text-[#8C6A2E]">
@@ -171,33 +173,84 @@ export function ProductCard({
               <span className="text-[11px] text-[#8C6A2E]">{t.stitchingHelper}</span>
             )}
           </div>
-          <div
-            className={`grid gap-1.5 ${
-              product.sizes.length === 2 ? 'grid-cols-2' : 'grid-cols-4'
-            }`}
-            role="radiogroup"
-            aria-label={product.isUnstitchedSet ? t.stitchingLabel : t.sizeLabel}
-          >
-            {product.sizes.map((size) => {
-              const active = selectedSize === size.code;
-              return (
-                <button
-                  key={size.code}
-                  type="button"
-                  role="radio"
-                  aria-checked={active}
-                  onClick={() => setSelectedSize(size.code)}
-                  className={`h-9 px-2 rounded-md text-xs font-semibold border transition-colors duration-150 cursor-pointer whitespace-nowrap ${
-                    active
-                      ? 'bg-[#6D1A1A] text-[#FAF7F2] border-[#6D1A1A] shadow-2xs'
-                      : 'bg-[#FAF7F2] text-[#241614] border-[#E6D5B8] hover:border-[#C5A059] hover:bg-[#F3ECE0]'
-                  }`}
-                >
-                  {getShortSizeDisplay(size, lang)}
-                </button>
-              );
-            })}
-          </div>
+          {product.sizes.length === 6 ? (
+            <div
+              className="space-y-1.5"
+              role="radiogroup"
+              aria-label={t.sizeOrStitchingLabel}
+            >
+              <div className="grid grid-cols-2 gap-1.5">
+                {product.sizes.slice(0, 2).map((size) => {
+                  const active = selectedSize === size.code;
+                  return (
+                    <button
+                      key={size.code}
+                      type="button"
+                      role="radio"
+                      aria-checked={active}
+                      onClick={() => setSelectedSize(size.code)}
+                      className={`h-8 px-2 rounded-md text-xs font-semibold border transition-colors duration-150 cursor-pointer whitespace-nowrap ${
+                        active
+                          ? 'bg-[#6D1A1A] text-[#FAF7F2] border-[#6D1A1A] shadow-2xs'
+                          : 'bg-[#FAF7F2] text-[#241614] border-[#E6D5B8] hover:border-[#C5A059] hover:bg-[#F3ECE0]'
+                      }`}
+                    >
+                      {getShortSizeDisplay(size, lang)}
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="grid grid-cols-4 gap-1.5">
+                {product.sizes.slice(2).map((size) => {
+                  const active = selectedSize === size.code;
+                  return (
+                    <button
+                      key={size.code}
+                      type="button"
+                      role="radio"
+                      aria-checked={active}
+                      onClick={() => setSelectedSize(size.code)}
+                      className={`h-8 px-2 rounded-md text-xs font-semibold border transition-colors duration-150 cursor-pointer whitespace-nowrap ${
+                        active
+                          ? 'bg-[#6D1A1A] text-[#FAF7F2] border-[#6D1A1A] shadow-2xs'
+                          : 'bg-[#FAF7F2] text-[#241614] border-[#E6D5B8] hover:border-[#C5A059] hover:bg-[#F3ECE0]'
+                      }`}
+                    >
+                      {getShortSizeDisplay(size, lang)}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ) : (
+            <div
+              className={`grid gap-1.5 ${
+                product.sizes.length === 2 ? 'grid-cols-2' : 'grid-cols-4'
+              }`}
+              role="radiogroup"
+              aria-label={product.isUnstitchedSet ? t.stitchingLabel : t.sizeLabel}
+            >
+              {product.sizes.map((size) => {
+                const active = selectedSize === size.code;
+                return (
+                  <button
+                    key={size.code}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    onClick={() => setSelectedSize(size.code)}
+                    className={`h-9 px-2 rounded-md text-xs font-semibold border transition-colors duration-150 cursor-pointer whitespace-nowrap ${
+                      active
+                        ? 'bg-[#6D1A1A] text-[#FAF7F2] border-[#6D1A1A] shadow-2xs'
+                        : 'bg-[#FAF7F2] text-[#241614] border-[#E6D5B8] hover:border-[#C5A059] hover:bg-[#F3ECE0]'
+                    }`}
+                  >
+                    {getShortSizeDisplay(size, lang)}
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
 
         {/* Primary Purchase Actions */}

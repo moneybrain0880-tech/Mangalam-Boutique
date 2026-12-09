@@ -15,7 +15,9 @@ export function buildWhatsAppUrl(message: string): string {
 
 function formatOptionDescriptor(product: Product, sizeCode: string, lang: Language): string {
   const value = getSizeLabel(product, sizeCode, lang);
-  if (product.isUnstitchedSet) {
+  const isStitchingChoice =
+    product.isUnstitchedSet || sizeCode === 'Unstitched' || sizeCode === 'Semi-Stitched';
+  if (isStitchingChoice) {
     return lang === 'hi' ? `स्टिचिंग: ${value}` : `Option: ${value}`;
   }
   return `Size: ${value}`;
