@@ -1,4 +1,4 @@
-import { Check, Eye } from 'lucide-react';
+import { Check, Eye, Maximize2 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { getShortSizeDisplay } from '../data/products';
 import type { Translations } from '../data/translations';
@@ -64,7 +64,7 @@ export function ProductCard({
         <button
           type="button"
           onClick={() => onQuickView(product, selectedSize)}
-          aria-label={`${t.quickView}: ${product.title[lang]}`}
+          aria-label={`${t.fullScreen.viewAria}: ${product.title[lang]}`}
           className="block w-full h-full cursor-pointer text-left focus-visible:outline-offset-[-3px]"
         >
           <SafeImage
@@ -78,6 +78,12 @@ export function ProductCard({
                 : 'object-cover object-top'
             }`}
           />
+          <span
+            aria-hidden="true"
+            className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/88 backdrop-blur-xs border border-[#E6D5B8] text-[#241614] inline-flex items-center justify-center shadow-xs opacity-90 group-hover:opacity-100 group-hover:bg-[#6D1A1A] group-hover:text-white group-hover:border-[#6D1A1A] transition-colors duration-150"
+          >
+            <Maximize2 className="w-3.5 h-3.5" />
+          </span>
         </button>
 
         {/* Single Offer Badge (only where explicitly specified) */}

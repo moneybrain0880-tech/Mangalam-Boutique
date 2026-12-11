@@ -41,6 +41,15 @@ export interface Translations {
   };
   customFitNote: string;
   closeLabel: string;
+  fullScreen: {
+    viewAria: string;
+    zoomIn: string;
+    zoomOut: string;
+    showDetails: string;
+    hideDetails: string;
+    prevAria: string;
+    nextAria: string;
+  };
   cart: {
     title: string;
     itemCount: (n: number) => string;
@@ -147,6 +156,15 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     },
     customFitNote: 'स्टोर से सीधी क्वालिटी जांच और कस्टम फिटिंग सहायता उपलब्ध।',
     closeLabel: 'बंद करें',
+    fullScreen: {
+      viewAria: 'फुल स्क्रीन में देखें',
+      zoomIn: 'ज़ूम इन',
+      zoomOut: 'ज़ूम आउट',
+      showDetails: 'विवरण व साइज',
+      hideDetails: 'विवरण छिपाएं',
+      prevAria: 'पिछला डिज़ाइन',
+      nextAria: 'अगला डिज़ाइन',
+    },
     cart: {
       title: 'आपका शॉपिंग बैग',
       itemCount: (n) => `${n} ${n === 1 ? 'आइटम' : 'आइटम'}`,
@@ -267,6 +285,15 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     },
     customFitNote: 'Hand-checked at our Delhi boutique with tailoring support on request.',
     closeLabel: 'Close',
+    fullScreen: {
+      viewAria: 'View full screen',
+      zoomIn: 'Zoom in',
+      zoomOut: 'Reset zoom',
+      showDetails: 'Details & Size',
+      hideDetails: 'Hide Details',
+      prevAria: 'Previous outfit',
+      nextAria: 'Next outfit',
+    },
     cart: {
       title: 'Your Shopping Bag',
       itemCount: (n) => `${n} ${n === 1 ? 'item' : 'items'}`,

@@ -410,13 +410,15 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      {/* Quick View Modal */}
+      {/* Full-Screen Image & Quick View Modal */}
       <QuickViewModal
         product={quickViewState.product}
+        products={visibleProducts}
         initialSizeCode={quickViewState.sizeCode}
         lang={lang}
         t={t}
         onClose={handleCloseQuickView}
+        onSelectProduct={(p) => handleOpenQuickView(p)}
         onAddToBag={handleAddToBag}
       />
 
