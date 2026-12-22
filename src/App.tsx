@@ -82,7 +82,8 @@ export default function App() {
   const [quickViewState, setQuickViewState] = useState<{
     product: Product | null;
     sizeCode: string;
-  }>({ product: null, sizeCode: '' });
+    imageIndex: number;
+  }>({ product: null, sizeCode: '', imageIndex: 0 });
   const [toast, setToast] = useState<ToastState | null>(null);
   const toastTimerRef = useRef<number | null>(null);
 
@@ -204,15 +205,19 @@ export default function App() {
     setCart([]);
   }, []);
 
-  const handleOpenQuickView = useCallback((product: Product, sizeCode?: string) => {
-    setQuickViewState({
-      product,
-      sizeCode: sizeCode || product.defaultSizeCode,
-    });
-  }, []);
+  const handleOpenQuickView = useCallback(
+    (product: Product, sizeCode?: string, imageIndex = 0) => {
+      setQuickViewState({
+        product,
+        sizeCode: sizeCode || product.defaultSizeCode,
+        imageIndex,
+      });
+    },
+    [],
+  );
 
   const handleCloseQuickView = useCallback(() => {
-    setQuickViewState({ product: null, sizeCode: '' });
+    setQuickViewState({ product: null, sizeCode: '', imageIndex: 0 });
   }, []);
 
   const showMobileBagBar = totalCount > 0 && !cartOpen && !quickViewState.product;
@@ -415,10 +420,11 @@ export default function App() {
         product={quickViewState.product}
         products={visibleProducts}
         initialSizeCode={quickViewState.sizeCode}
+        initialImageIndex={quickViewState.imageIndex}
         lang={lang}
         t={t}
         onClose={handleCloseQuickView}
-        onSelectProduct={(p) => handleOpenQuickView(p)}
+        onSelectProduct={(p) => handleOpenQuickView(p, undefined, 0)}
         onAddToBag={handleAddToBag}
       />
 

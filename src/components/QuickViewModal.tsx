@@ -12,7 +12,7 @@ import {
   ZoomOut,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
-import { useEffect, useState } from 'react';
+import { type TouchEvent, useEffect, useRef, useState } from 'react';
 import { getShortSizeDisplay, SIZE_GUIDE_ROWS } from '../data/products';
 import type { Translations } from '../data/translations';
 import type { Language, Product } from '../types/store';
@@ -24,6 +24,7 @@ interface QuickViewModalProps {
   product: Product | null;
   products: Product[];
   initialSizeCode: string;
+  initialImageIndex?: number;
   lang: Language;
   t: Translations;
   onClose: () => void;
@@ -35,6 +36,7 @@ export function QuickViewModal({
   product,
   products,
   initialSizeCode,
+  initialImageIndex = 0,
   lang,
   t,
   onClose,
@@ -47,6 +49,17 @@ export function QuickViewModal({
   const [showDetails, setShowDetails] = useState(false);
   const [zoomed, setZoomed] = useState(false);
   const [addedFeedback, setAddedFeedback] = useState(false);
+  const [activeImageIndex, setActiveImageIndex] = useState(initialImageIndex);
+  const touchStartXRef = useRef<number | null>(null);
+
+  const gallery = product
+    ? product.images && product.images.length > 0
+      ? product.images
+      : [product.imageUrl]
+    : [];
+  const hasMultipleImages = gallery.length > 1;
+  const safeImageIndex = Math.min(Math.max(activeImageIndex, 0), Math.max(gallery.length - 1, 0));
+  const currentImageSrc = product ? gallery[safeImageIndex] ?? product.imageUrl : '';
 
   const currentIndex = product ? products.findIndex((p) => p.id === product.id) : -1;
   const hasMultiple = products.length > 1 && currentIndex !== -1;
@@ -63,16 +76,48 @@ export function QuickViewModal({
     onSelectProduct(products[nextIdx]);
   };
 
+  const handlePrevImage = () => {
+    if (!hasMultipleImages) return;
+    setZoomed(false);
+    setActiveImageIndex((idx) => (idx - 1 + gallery.length) % gallery.length);
+  };
+
+  const handleNextImage = () => {
+    if (!hasMultipleImages) return;
+    setZoomed(false);
+    setActiveImageIndex((idx) => (idx + 1) % gallery.length);
+  };
+
+  const handleTouchStart = (e: TouchEvent<HTMLDivElement>) => {
+    if (zoomed || !hasMultipleImages) return;
+    touchStartXRef.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (e: TouchEvent<HTMLDivElement>) => {
+    if (zoomed || !hasMultipleImages || touchStartXRef.current === null) return;
+    const endX = e.changedTouches[0]?.clientX;
+    if (typeof endX === 'number') {
+      const deltaX = endX - touchStartXRef.current;
+      if (Math.abs(deltaX) > 45) {
+        if (deltaX < 0) handleNextImage();
+        else handlePrevImage();
+      }
+    }
+    touchStartXRef.current = null;
+  };
+
   useEffect(() => {
     if (product) {
+      const maxIdx = Math.max((product.images?.length ?? 1) - 1, 0);
       setSelectedSize(initialSizeCode || product.defaultSizeCode);
+      setActiveImageIndex(Math.min(Math.max(initialImageIndex, 0), maxIdx));
       setQuantity(1);
       setShowSizeGuide(false);
       setShowDetails(false);
       setZoomed(false);
       setAddedFeedback(false);
     }
-  }, [product, initialSizeCode]);
+  }, [product, initialSizeCode, initialImageIndex]);
 
   useEffect(() => {
     if (!product) return;
@@ -226,10 +271,12 @@ export function QuickViewModal({
                 zoomed ? 'overflow-auto p-4 cursor-zoom-out' : 'px-2 sm:px-14 py-1 cursor-zoom-in'
               }`}
               onClick={() => setZoomed((z) => !z)}
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
             >
               <SafeImage
-                src={product.imageUrl}
-                alt={product.title[lang]}
+                src={currentImageSrc}
+                alt={`${product.title[lang]}${hasMultipleImages ? ` - ${safeImageIndex + 1}` : ''}`}
                 fallbackTitle={product.title[lang]}
                 loading="eager"
                 className={`transition-transform duration-200 select-none ${
@@ -251,6 +298,52 @@ export function QuickViewModal({
               >
                 {product.badge[lang]}
               </span>
+            )}
+
+            {/* Multi-Image Gallery Controls inside Full Screen */}
+            {hasMultipleImages && !zoomed && (
+              <div
+                className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-2 px-2.5 py-1.5 rounded-full bg-black/65 border border-[#C5A059]/45 backdrop-blur-xs"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <button
+                  type="button"
+                  onClick={handlePrevImage}
+                  aria-label={lang === 'hi' ? 'पिछली तस्वीर' : 'Previous photo'}
+                  className="w-7 h-7 rounded-full hover:bg-white/15 text-[#FAF7F2] inline-flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <div className="flex items-center gap-1.5" role="tablist">
+                  {gallery.map((_, idx) => {
+                    const isActive = idx === safeImageIndex;
+                    return (
+                      <button
+                        key={idx}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        aria-label={`${idx + 1} / ${gallery.length}`}
+                        onClick={() => setActiveImageIndex(idx)}
+                        className={`h-1.5 rounded-full transition-all duration-200 cursor-pointer ${
+                          isActive ? 'w-5 bg-[#DFC58E]' : 'w-1.5 bg-white/55 hover:bg-white'
+                        }`}
+                      />
+                    );
+                  })}
+                </div>
+                <button
+                  type="button"
+                  onClick={handleNextImage}
+                  aria-label={lang === 'hi' ? 'अगली तस्वीर' : 'Next photo'}
+                  className="w-7 h-7 rounded-full hover:bg-white/15 text-[#FAF7F2] inline-flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+                <span className="text-[11px] font-semibold text-[#DFC58E] tabular-nums pr-1">
+                  {safeImageIndex + 1}/{gallery.length}
+                </span>
+              </div>
             )}
           </div>
 

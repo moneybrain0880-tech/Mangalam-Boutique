@@ -1,5 +1,5 @@
-import { Check, Eye, Maximize2 } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { Check, ChevronLeft, ChevronRight, Eye, Maximize2 } from 'lucide-react';
+import { type MouseEvent, useEffect, useRef, useState } from 'react';
 import { getShortSizeDisplay } from '../data/products';
 import type { Translations } from '../data/translations';
 import type { Language, Product } from '../types/store';
@@ -12,7 +12,7 @@ interface ProductCardProps {
   lang: Language;
   t: Translations;
   onAddToBag: (product: Product, sizeCode: string, quantity: number) => void;
-  onQuickView: (product: Product, initialSizeCode: string) => void;
+  onQuickView: (product: Product, initialSizeCode: string, initialImageIndex?: number) => void;
   priority?: boolean;
 }
 
@@ -26,7 +26,12 @@ export function ProductCard({
 }: ProductCardProps) {
   const [selectedSize, setSelectedSize] = useState<string>(product.defaultSizeCode);
   const [justAdded, setJustAdded] = useState(false);
+  const [activeSlide, setActiveSlide] = useState(0);
   const timerRef = useRef<number | null>(null);
+  const carouselRef = useRef<HTMLDivElement | null>(null);
+
+  const gallery = product.images && product.images.length > 0 ? product.images : [product.imageUrl];
+  const hasCarousel = gallery.length > 1;
 
   useEffect(() => {
     return () => {
@@ -35,6 +40,32 @@ export function ProductCard({
       }
     };
   }, []);
+
+  const goToSlide = (targetIndex: number, e?: MouseEvent) => {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    const normalized = (targetIndex + gallery.length) % gallery.length;
+    setActiveSlide(normalized);
+    const el = carouselRef.current;
+    if (el) {
+      el.scrollTo({
+        left: normalized * el.clientWidth,
+        behavior: 'smooth',
+      });
+    }
+  };
+
+  const handleCarouselScroll = () => {
+    const el = carouselRef.current;
+    if (!el || el.clientWidth === 0) return;
+    const idx = Math.round(el.scrollLeft / el.clientWidth);
+    const clamped = Math.max(0, Math.min(gallery.length - 1, idx));
+    if (clamped !== activeSlide) {
+      setActiveSlide(clamped);
+    }
+  };
 
   const handleAdd = () => {
     onAddToBag(product, selectedSize, 1);
@@ -53,7 +84,7 @@ export function ProductCard({
 
   return (
     <article className="group flex flex-col h-full bg-white rounded-xl border border-[#E6D5B8] overflow-hidden transition-all duration-200 hover:border-[#C5A059] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-14px_rgba(109,26,26,0.22)]">
-      {/* 3:4 High-Res Portrait Image */}
+      {/* 3:4 High-Res Portrait Image / Swipeable Carousel */}
       <div
         className={`relative aspect-[3/4] w-full overflow-hidden ${
           product.imageFit === 'contain'
@@ -61,35 +92,122 @@ export function ProductCard({
             : 'bg-[#F3ECE0]'
         }`}
       >
-        <button
-          type="button"
-          onClick={() => onQuickView(product, selectedSize)}
-          aria-label={`${t.fullScreen.viewAria}: ${product.title[lang]}`}
-          className="block w-full h-full cursor-pointer text-left focus-visible:outline-offset-[-3px]"
-        >
-          <SafeImage
-            src={product.imageUrl}
-            alt={product.title[lang]}
-            fallbackTitle={product.title[lang]}
-            loading={priority ? 'eager' : 'lazy'}
-            className={`w-full h-full transition-transform duration-500 ease-out group-hover:scale-[1.03] ${
-              product.imageFit === 'contain'
-                ? 'object-contain object-center p-1'
-                : 'object-cover object-top'
-            }`}
-          />
-          <span
-            aria-hidden="true"
-            className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/88 backdrop-blur-xs border border-[#E6D5B8] text-[#241614] inline-flex items-center justify-center shadow-xs opacity-90 group-hover:opacity-100 group-hover:bg-[#6D1A1A] group-hover:text-white group-hover:border-[#6D1A1A] transition-colors duration-150"
+        {hasCarousel ? (
+          <>
+            <div
+              ref={carouselRef}
+              onScroll={handleCarouselScroll}
+              className="flex w-full h-full overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar touch-pan-x"
+              aria-label={product.title[lang]}
+            >
+              {gallery.map((imgSrc, idx) => (
+                <button
+                  key={imgSrc}
+                  type="button"
+                  onClick={() => onQuickView(product, selectedSize, idx)}
+                  aria-label={`${t.fullScreen.viewAria}: ${product.title[lang]} (${idx + 1}/${gallery.length})`}
+                  className="w-full h-full shrink-0 snap-center snap-always cursor-pointer text-left focus-visible:outline-offset-[-3px]"
+                >
+                  <SafeImage
+                    src={imgSrc}
+                    alt={`${product.title[lang]} - ${idx + 1}`}
+                    fallbackTitle={product.title[lang]}
+                    loading={priority && idx === 0 ? 'eager' : 'lazy'}
+                    className={`w-full h-full transition-transform duration-500 ease-out group-hover:scale-[1.03] ${
+                      product.imageFit === 'contain'
+                        ? 'object-contain object-center p-1'
+                        : idx === 0
+                          ? 'object-cover object-top'
+                          : 'object-cover object-center'
+                    }`}
+                  />
+                </button>
+              ))}
+            </div>
+
+            {/* Subtle Top-Right Full-Screen Expand Hint */}
+            <button
+              type="button"
+              onClick={() => onQuickView(product, selectedSize, activeSlide)}
+              aria-label={`${t.fullScreen.viewAria}: ${product.title[lang]}`}
+              className="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-white/88 backdrop-blur-xs border border-[#E6D5B8] text-[#241614] inline-flex items-center justify-center shadow-xs opacity-90 hover:opacity-100 hover:bg-[#6D1A1A] hover:text-white hover:border-[#6D1A1A] transition-colors duration-150 cursor-pointer"
+            >
+              <Maximize2 className="w-3.5 h-3.5" />
+            </button>
+
+            {/* Previous / Next Carousel Arrows */}
+            <button
+              type="button"
+              onClick={(e) => goToSlide(activeSlide - 1, e)}
+              aria-label={t.fullScreen.prevAria}
+              className="absolute left-2.5 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white/88 backdrop-blur-xs border border-[#E6D5B8] text-[#241614] hover:bg-[#6D1A1A] hover:text-[#FAF7F2] hover:border-[#6D1A1A] inline-flex items-center justify-center shadow-xs transition-all duration-150 cursor-pointer opacity-90 sm:opacity-80 sm:group-hover:opacity-100"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={(e) => goToSlide(activeSlide + 1, e)}
+              aria-label={t.fullScreen.nextAria}
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white/88 backdrop-blur-xs border border-[#E6D5B8] text-[#241614] hover:bg-[#6D1A1A] hover:text-[#FAF7F2] hover:border-[#6D1A1A] inline-flex items-center justify-center shadow-xs transition-all duration-150 cursor-pointer opacity-90 sm:opacity-80 sm:group-hover:opacity-100"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+
+            {/* Pagination Dots */}
+            <div
+              className="absolute bottom-3.5 left-3 z-10 flex items-center gap-1.5 px-2 py-1 rounded-full bg-black/40 backdrop-blur-xs"
+              role="tablist"
+              aria-label={lang === 'hi' ? 'उत्पाद की तस्वीरें' : 'Product photos'}
+            >
+              {gallery.map((_, idx) => {
+                const isActive = idx === activeSlide;
+                return (
+                  <button
+                    key={idx}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-label={`${idx + 1} / ${gallery.length}`}
+                    onClick={(e) => goToSlide(idx, e)}
+                    className={`h-1.5 rounded-full transition-all duration-200 cursor-pointer ${
+                      isActive ? 'w-4 bg-[#DFC58E]' : 'w-1.5 bg-white/65 hover:bg-white'
+                    }`}
+                  />
+                );
+              })}
+            </div>
+          </>
+        ) : (
+          <button
+            type="button"
+            onClick={() => onQuickView(product, selectedSize, 0)}
+            aria-label={`${t.fullScreen.viewAria}: ${product.title[lang]}`}
+            className="block w-full h-full cursor-pointer text-left focus-visible:outline-offset-[-3px]"
           >
-            <Maximize2 className="w-3.5 h-3.5" />
-          </span>
-        </button>
+            <SafeImage
+              src={product.imageUrl}
+              alt={product.title[lang]}
+              fallbackTitle={product.title[lang]}
+              loading={priority ? 'eager' : 'lazy'}
+              className={`w-full h-full transition-transform duration-500 ease-out group-hover:scale-[1.03] ${
+                product.imageFit === 'contain'
+                  ? 'object-contain object-center p-1'
+                  : 'object-cover object-top'
+              }`}
+            />
+            <span
+              aria-hidden="true"
+              className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/88 backdrop-blur-xs border border-[#E6D5B8] text-[#241614] inline-flex items-center justify-center shadow-xs opacity-90 group-hover:opacity-100 group-hover:bg-[#6D1A1A] group-hover:text-white group-hover:border-[#6D1A1A] transition-colors duration-150"
+            >
+              <Maximize2 className="w-3.5 h-3.5" />
+            </span>
+          </button>
+        )}
 
         {/* Single Offer Badge (only where explicitly specified) */}
         {product.badge && (
           <span
-            className={`pointer-events-none absolute top-3 left-3 px-2.5 py-1 rounded-sm text-[11px] font-semibold tracking-wide shadow-xs ${
+            className={`pointer-events-none absolute top-3 left-3 z-10 px-2.5 py-1 rounded-sm text-[11px] font-semibold tracking-wide shadow-xs ${
               product.badgeTone === 'gold'
                 ? 'bg-[#C5A059] text-[#241614]'
                 : 'bg-[#6D1A1A] text-[#FAF7F2]'
@@ -102,8 +220,8 @@ export function ProductCard({
         {/* Quick View Trigger */}
         <button
           type="button"
-          onClick={() => onQuickView(product, selectedSize)}
-          className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white/92 backdrop-blur-xs border border-[#E6D5B8] text-[#241614] text-xs font-medium shadow-xs hover:bg-[#6D1A1A] hover:text-[#FAF7F2] hover:border-[#6D1A1A] transition-colors duration-150 cursor-pointer"
+          onClick={() => onQuickView(product, selectedSize, activeSlide)}
+          className="absolute bottom-3 right-3 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white/92 backdrop-blur-xs border border-[#E6D5B8] text-[#241614] text-xs font-medium shadow-xs hover:bg-[#6D1A1A] hover:text-[#FAF7F2] hover:border-[#6D1A1A] transition-colors duration-150 cursor-pointer"
         >
           <Eye className="w-3.5 h-3.5" />
           <span>{t.quickView}</span>
@@ -126,7 +244,7 @@ export function ProductCard({
         <h3 className="mt-1.5">
           <button
             type="button"
-            onClick={() => onQuickView(product, selectedSize)}
+            onClick={() => onQuickView(product, selectedSize, activeSlide)}
             className="text-left text-[16.5px] sm:text-[17.5px] font-bold text-[#241614] leading-[1.35] hover:text-[#6D1A1A] transition-colors line-clamp-2 cursor-pointer"
             style={{
               fontFamily: lang === 'hi' ? 'var(--font-display-hi)' : 'var(--font-display)',

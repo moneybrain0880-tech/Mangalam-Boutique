@@ -31,6 +31,8 @@ export interface Product {
   sku: string;
   category: ProductCategory;
   imageUrl: string;
+  /** Optional ordered gallery URLs for swipeable product carousels */
+  images?: string[];
   /** 'contain' guarantees full-length framing without cropping heads or hems */
   imageFit?: 'cover' | 'contain';
   price: number;
