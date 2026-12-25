@@ -112,6 +112,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     showingCount: (count) => `${count} डिज़ाइन उपलब्ध`,
     categories: {
       all: 'सभी',
+      jewellery: 'ब्राइडल व फेस्टिव ज्वेलरी',
       party: 'पार्टी व फेस्टिव वियर',
       printed: 'प्रिंटेड सूट',
       sarees: 'साड़ी',
@@ -121,6 +122,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       cotton: 'कॉटन सूट',
     },
     categoryTags: {
+      jewellery: 'ब्राइडल व फेस्टिव ज्वेलरी',
       party: 'पार्टी व फेस्टिव वियर',
       printed: 'प्रिंटेड सूट / कॉटन व फेस्टिव वियर',
       sarees: 'साड़ी',
@@ -241,6 +243,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     showingCount: (count) => `${count} ${count === 1 ? 'design' : 'designs'} available`,
     categories: {
       all: 'All',
+      jewellery: 'Bridal & Festive Jewellery',
       party: 'Party & Festive Wear',
       printed: 'Printed Suits',
       sarees: 'Sarees',
@@ -250,6 +253,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       cotton: 'Cotton Suits',
     },
     categoryTags: {
+      jewellery: 'Bridal & Festive Jewellery',
       party: 'Party & Festive Wear',
       printed: 'Printed Suits / Cotton & Festive Wear',
       sarees: 'Sarees',

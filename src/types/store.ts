@@ -2,6 +2,7 @@ export type Language = 'hi' | 'en';
 
 export type CategoryKey =
   | 'all'
+  | 'jewellery'
   | 'party'
   | 'printed'
   | 'sarees'
@@ -30,6 +31,8 @@ export interface Product {
   id: string;
   sku: string;
   category: ProductCategory;
+  /** Optional localized category display override on product card & quick view */
+  categoryLabel?: LocalizedText;
   imageUrl: string;
   /** Optional ordered gallery URLs for swipeable product carousels */
   images?: string[];

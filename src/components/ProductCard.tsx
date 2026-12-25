@@ -232,7 +232,7 @@ export function ProductCard({
       <div className="flex flex-col flex-1 p-4 sm:p-5">
         {/* Clean unboxed category kicker */}
         <div className="flex items-center justify-between gap-2 text-[11.5px] font-medium text-[#8C6A2E]">
-          <span>{t.categoryTags[product.category]}</span>
+          <span>{product.categoryLabel?.[lang] ?? t.categoryTags[product.category]}</span>
           {discountPct && (
             <span className="text-[#6D1A1A] font-semibold tabular-nums">
               {t.offPercent(discountPct)}
@@ -349,7 +349,11 @@ export function ProductCard({
           ) : (
             <div
               className={`grid gap-1.5 ${
-                product.sizes.length === 2 ? 'grid-cols-2' : 'grid-cols-4'
+                product.sizes.length === 1
+                  ? 'grid-cols-1'
+                  : product.sizes.length === 2
+                    ? 'grid-cols-2'
+                    : 'grid-cols-4'
               }`}
               role="radiogroup"
               aria-label={product.isUnstitchedSet ? t.stitchingLabel : t.sizeLabel}

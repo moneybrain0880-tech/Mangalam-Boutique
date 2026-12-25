@@ -23,6 +23,7 @@ const CUSTOMER_STORAGE_KEY = 'mangalam_boutique_customer_v1';
 
 const CATEGORY_ORDER: CategoryKey[] = [
   'all',
+  'jewellery',
   'party',
   'printed',
   'sarees',
@@ -136,6 +137,7 @@ export default function App() {
   const categoryCounts = useMemo<Record<CategoryKey, number>>(
     () => ({
       all: PRODUCTS.length,
+      jewellery: PRODUCTS.filter((p) => p.category === 'jewellery').length,
       party: PRODUCTS.filter((p) => p.category === 'party').length,
       printed: PRODUCTS.filter((p) => p.category === 'printed').length,
       sarees: PRODUCTS.filter((p) => p.category === 'sarees').length,

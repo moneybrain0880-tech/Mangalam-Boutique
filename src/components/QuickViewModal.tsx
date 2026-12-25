@@ -181,7 +181,9 @@ export function QuickViewModal({
               )}
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5 text-[11px] text-[#DFC58E] truncate">
-                  <span className="truncate">{t.categoryTags[product.category]}</span>
+                  <span className="truncate">
+                    {product.categoryLabel?.[lang] ?? t.categoryTags[product.category]}
+                  </span>
                   <span aria-hidden="true">·</span>
                   <span className="tabular-nums text-[#FAF7F2]/75 shrink-0">{product.sku}</span>
                 </div>
@@ -442,7 +444,8 @@ export function QuickViewModal({
                   <div className="flex items-start justify-between gap-3 pb-3 border-b border-[#E6D5B8]">
                     <div>
                       <p className="text-xs font-medium text-[#8C6A2E]">
-                        {t.categoryTags[product.category]} · {product.sku}
+                        {product.categoryLabel?.[lang] ?? t.categoryTags[product.category]} ·{' '}
+                        {product.sku}
                       </p>
                       <h3
                         className="mt-1 text-lg font-bold text-[#241614] leading-snug"
